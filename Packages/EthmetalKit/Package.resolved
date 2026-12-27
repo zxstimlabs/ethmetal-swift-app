@@ -1,0 +1,33 @@
+{
+  "originHash" : "8c1964832ab964bc548fdcee22686c6b5cb781c8721591dfae32ca4375721999",
+  "pins" : [
+    {
+      "identity" : "bigint",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/attaswift/BigInt",
+      "state" : {
+        "revision" : "e07e00fa1fd435143a2dcf8b7eec9a7710b2fdfe",
+        "version" : "5.7.0"
+      }
+    },
+    {
+      "identity" : "cryptoswift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/krzyzanowskim/CryptoSwift",
+      "state" : {
+        "revision" : "f2a627b84c1ff96f21ac2fcb623ab36142dd5512",
+        "version" : "1.10.0"
+      }
+    },
+    {
+      "identity" : "ensnormalize.swift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/adraffy/ENSNormalize.swift",
+      "state" : {
+        "revision" : "d848cc56f5ba8a9cb60dc26b61c96ca51509ef52",
+        "version" : "1.0.1"
+      }
+    }
+  ],
+  "version" : 3
+}

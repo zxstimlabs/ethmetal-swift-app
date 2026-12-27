@@ -1,0 +1,86 @@
+name: Ethmetal
+
+options:
+  deploymentTarget:
+    iOS: "18.0"
+    macOS: "15.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    # Single source of truth for IDs.
+    APP_BUNDLE_ID: com.ethmetal
+    # Pyhash LLC, the paid team.
+    DEVELOPMENT_TEAM: 8G6DC3A5B8
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+
+packages:
+  EthmetalKit:
+    path: Packages/EthmetalKit
+
+targets:
+  Ethmetal:
+    type: application
+    # One target, one bundle ID: the iPhone and iPad app and a native Mac app, one universal purchase.
+    supportedDestinations: [iOS, macOS]
+    sources: [App]
+    dependencies:
+      - package: EthmetalKit
+    # What the build settings below can't say. XcodeGen writes this file on every `xcodegen generate`,
+    # and the build adds the INFOPLIST_KEY_ settings to it.
+    info:
+      path: App/Info.plist
+      properties:
+        # Lets a custom server be a node on this device or a .local name over plain HTTP. Anything
+        # else still has to be HTTPS.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        NSLocalNetworkUsageDescription: ETHmetal connects to your own Ethereum node when you add one on your local network in Settings.
+        # XcodeGen would write 1.0 and 1 here, over the versions set above.
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+    settings:
+      base:
+        # The app's name, ETH capitalized. The Swift module keeps the plain spelling.
+        PRODUCT_NAME: ETHmetal
+        PRODUCT_MODULE_NAME: Ethmetal
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID)
+        # iPhone and iPad.
+        TARGETED_DEVICE_FAMILY: "1,2"
+        # The Mac gets its own build, not the iPhone app in a window.
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+        SUPPORTS_MACCATALYST: NO
+        # Sandboxed, as the Mac App Store requires. Outgoing connections are all it asks for.
+        CODE_SIGN_ENTITLEMENTS[sdk=macosx*]: App/Ethmetal-macOS.entitlements
+        ENABLE_HARDENED_RUNTIME[sdk=macosx*]: YES
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        # UI code runs on the main actor unless it opts out.
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        SWIFT_APPROACHABLE_CONCURRENCY: YES
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: ETHmetal
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.finance
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
+        # Every orientation on the iPad, which multitasking needs.
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+    scheme:
+      testTargets: [EthmetalUITests]
+
+  EthmetalUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: Ethmetal
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).uitests
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Ethmetal
