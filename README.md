@@ -115,7 +115,8 @@ A server's URL often holds a key. It's kept in `settings.json`, and only its hos
 
 ## What it's built on
 
-- [BigInt](https://github.com/attaswift/BigInt) for exact amounts, [CryptoSwift](https://github.com/krzyzanowskim/CryptoSwift) for Keccak-256, [ENSNormalize](https://github.com/adraffy/ENSNormalize.swift) for ENS names. BigInt and ENSNormalize are MIT. CryptoSwift has a license of its own that asks for a credit in the product, which has to be added before the app is given to anyone.
+- [BigInt](https://github.com/attaswift/BigInt) for exact amounts, [CryptoSwift](https://github.com/krzyzanowskim/CryptoSwift) for Keccak-256, [ENSNormalize](https://github.com/adraffy/ENSNormalize.swift) for ENS names. BigInt and ENSNormalize are MIT. See Settings → About → Open source licenses for the notices.
+- CryptoSwift — This product includes software developed by the "Marcin Krzyzanowski" (http://krzyzanowskim.com/).
 - The price engine's method, its presets and its test proofs come from `ethmetal-web-app`.
 - The token list started from the UnitMetal Token List, which is based on Uniswap Labs Default.
 - JetBrains Mono, under the SIL Open Font License (`App/Fonts/OFL.txt`).

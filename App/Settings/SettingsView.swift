@@ -47,6 +47,12 @@ struct SettingsView: View {
 
             Section {
                 LabeledContent("Version", value: version)
+                DisclosureGroup("Open source licenses") {
+                    Text(verbatim: Self.licenses)
+                        .font(.mono(.footnote))
+                        .textSelection(.enabled)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
             } header: { FormHeader("About") } footer: {
                 FormFooter("ETHmetal only looks. It has no private keys, can't sign or send anything, collects nothing, and keeps your wallets on this device.")
             }
@@ -57,6 +63,14 @@ struct SettingsView: View {
         .navigationTitle("Settings")
         .sheet(isPresented: $isAddingToken) { TokenEditor().tint(.primary) }
     }
+
+    private static let licenses: String = {
+        guard let url = Bundle.main.url(forResource: "ThirdPartyNotices", withExtension: "txt"),
+              let notices = try? String(contentsOf: url, encoding: .utf8) else {
+            return "Could not load the license notices."
+        }
+        return notices
+    }()
 
     private var version: String {
         let info = Bundle.main.infoDictionary
